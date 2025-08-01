@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>İz Peşinde</title>
+  <style>
+    body {
+      background: #1e1e1e;
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    .description {
+      margin-bottom: 30px;
+      font-size: 1.1rem;
+      color: #ccc;
+    }
+    .footprints {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 30px;
+    }
+    .footprint {
+      background: #2c2c2c;
+      border: 2px solid #555;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      width: 180px;
+    }
+    .footprint:hover {
+      border-color: #fff;
+      transform: scale(1.05);
+    }
+    .result {
+      font-size: 1.3rem;
+      margin-top: 20px;
+      color: #00ff9f;
+    }
+  </style>
+</head>
+<body>
+  <h1>İz Peşinde</h1>
+  <p class="description">
+    Olay yerinde üç farklı ayakkabı izi bulundu. Dikkatli bak:
+    <br>Bir tanesi her iki ayağın da ayakkabı izini taşıyor.
+    <br>Bir tanesi sadece sağ ayağında ayakkabının izini taşıyor.
+    <br>Bir tanesi sadece sol ayağında ayakkabının izini taşıyor.
+    <br><br>Hangisi olay yerinde bulunan tek ayakkabıya ait olabilir?
+  </p>
+
+  <div class="footprints">
+    <div class="footprint" onclick="checkAnswer(1)">
+      👣👣<br> İki ayak izi (tam takım)
+    </div>
+    <div class="footprint" onclick="checkAnswer(2)">
+      👣<br> Sadece sol ayak izi
+    </div>
+    <div class="footprint" onclick="checkAnswer(3)">
+      👣<br> Sadece sağ ayak izi
+    </div>
+  </div>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    function checkAnswer(choice) {
+      const result = document.getElementById('result');
+      if (choice === 3) {
+        result.innerHTML = "✅ Doğru seçim! Bu iz sadece SAĞ ayakkabı olmayan birine ait olabilir.\n<br><br><strong>İpucu:</strong> l, l, r, u, r, l, u";
+      } else {
+        result.innerHTML = "❌ Bu iz benzemiyor. Tekrar dene.";
+      }
+    }
+  </script>
+</body>
+</html>
